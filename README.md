@@ -64,7 +64,7 @@ nothing is compiled here.
 
 ```nix
 {
-  inputs.nixnet.url = "git+https://git.corbet.ch/corbet-nix/nixnet-corbet-ch.git";
+  inputs.nixnet.url = "git+https://git.corbet.ch/corbet-nix/nixnet.git";
 }
 # host configuration.nix:
 { config, inputs, ... }:
@@ -632,7 +632,7 @@ Import `systemManagerModules.core` on a non-NixOS Linux host managed by
 
 ```nix
 {
-  inputs.nixnet.url = "git+https://git.corbet.ch/corbet-nix/nixnet-corbet-ch.git";
+  inputs.nixnet.url = "git+https://git.corbet.ch/corbet-nix/nixnet.git";
 }
 { inputs, ... }:
 {
@@ -787,11 +787,11 @@ import it directly through its `nixosModules`, `systemManagerModules`,
 `packages`, and `lib` outputs.
 
 Other independent projects in the same family include
-[nixram](https://git.corbet.ch/corbet-nix/nixram-corbet-ch),
-[nixarch](https://git.corbet.ch/corbet-nix/nixarch-corbet-ch),
-[nixvps](https://git.corbet.ch/corbet-nix/nixvps-corbet-ch),
-[nixremote](https://git.corbet.ch/corbet-nix/nixremote-corbet-ch), and
-[nixsh](https://git.corbet.ch/corbet-nix/nixsh-corbet-ch). They can be used
+[nixram](https://git.corbet.ch/corbet-nix/nixram),
+[nixarch](https://git.corbet.ch/corbet-nix/nixarch),
+[nixvps](https://git.corbet.ch/corbet-nix/nixvps),
+[nixremote](https://git.corbet.ch/corbet-nix/nixremote), and
+[nixsh](https://git.corbet.ch/corbet-nix/nixsh). They can be used
 alongside nixnet or independently.
 
 ## Licence
