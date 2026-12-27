@@ -3,10 +3,10 @@
 #
 # cygg, the gateway failover agent: the released static binary of cygg (corbet-infra/chqt, tag cygg-v<version>), fetched by version and checksum; nothing is compiled here.
 # The same release carries our Yggdrasil-ng build (pkgs/yggdrasil-ng/package.nix). To move to a new release, change `version` and the hashes of
-# both packages together: each hash is the release's SHA256SUMS line for the asset, as SRI (`nix hash convert --hash-algo sha256 --to sri <hex>`).
+# both packages together, or this one alone when the mesh files of the release are the same ones (0.3.1), so that no node restarts for nothing: each hash is the release's SHA256SUMS line for the asset, as SRI (`nix hash convert --hash-algo sha256 --to sri <hex>`).
 { lib, stdenvNoCC, fetchurl }:
 let
-  version = "0.3.0";
+  version = "0.3.1";
   target = "x86_64-unknown-linux-musl";
 in
 stdenvNoCC.mkDerivation {
@@ -15,7 +15,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://git.corbet.ch/corbet-infra/chqt/releases/download/cygg-v${version}/cygg-v${version}-${target}";
-    hash = "sha256-OrJ7pxVunlBa7e6AGwC6VQAc/tRq0MMe/cl3t8hQ7ek=";
+    hash = "sha256-gNhllgMnzZBCt61RBqU0rhf17beElgBlC6X4l35igLo=";
   };
 
   dontUnpack = true;
