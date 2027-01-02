@@ -52,7 +52,8 @@
       # imports overlay.nix without firewall.nix so it proves the overlay owns
       # its own prerequisites instead of accidentally borrowing them.
       lockModuleLoading = {
-        boot.initrd.systemd.enable = true;
+        # The systemd initrd is not switched on here: it is the NixOS default, and newer nixpkgs removed the option together with the
+        # scripted initrd (setting it fails the evaluation).
         systemd.services.nixnet-test-lock-module-loading = {
           description = "nixnet test: forbid module loading after the initrd";
           wantedBy = [ "sysinit.target" ];

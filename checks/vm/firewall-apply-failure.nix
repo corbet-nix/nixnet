@@ -62,7 +62,8 @@ let
   # deterministic in the VM: anything the firewall needs must already have
   # been loaded by the initrd.
   lockModuleLoading = {
-    boot.initrd.systemd.enable = true;
+    # The systemd initrd is not switched on here: it is the NixOS default, and newer nixpkgs removed the option together with the
+    # scripted initrd (setting it fails the evaluation).
     systemd.services.nixnet-test-lock-module-loading = {
       description = "nixnet test: forbid module loading after the initrd";
       wantedBy = [ "sysinit.target" ];
